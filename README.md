@@ -1,10 +1,10 @@
-*Este proyecto ha sido creado como parte del currículo de 42 por cescobio.*
+_Este proyecto ha sido creado como parte del currículo de 42 por cescobio._
 
 # Get Next Line
 
 ## Descripción
 
-**Get Next Line** es un proyecto cuyo objetivo es implementar la función:
+**Get Next Line** es el segundo proyecto del cursus de **42Madrid** cuyo objetivo es implementar la función:
 
 ```c
 char *get_next_line(int fd);
@@ -173,5 +173,7 @@ get_next_line.h
 - `man 2 read`
 - `man 3 malloc`
 - Documentación sobre variables estáticas en C
+- [Vídeo explicativo variables estáticas](https://www.youtube.com/watch?v=MVeN3GDwjUg)
+- [Tester libft](https://github.com/xicodomingues/francinette)
 
 ---
