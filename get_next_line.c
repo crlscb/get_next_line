@@ -6,7 +6,7 @@
 /*   By: cescobio <cescobio@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/13 11:36:45 by cescobio          #+#    #+#             */
-/*   Updated: 2026/02/18 12:20:32 by cescobio         ###   ########.fr       */
+/*   Updated: 2026/02/25 13:53:52 by cescobio         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,12 +17,18 @@ char	*get_next_line(int fd)
 	static char	*stash;
 	char		*line;
 
-	if (fd < 0 || BUFFER_SIZE <= 0)
+	if (BUFFER_SIZE <= 0 || fd < 0)
 		return (NULL);
 	stash = read_and_join(fd, stash);
 	if (!stash)
 		return (NULL);
 	line = extract_line(stash);
+	if (!line)
+	{
+		if (stash)
+			free(stash);
+		return (NULL);
+	}
 	stash = clean_stash(stash);
 	return (line);
 }
@@ -31,10 +37,14 @@ char	*read_and_join(int fd, char *stash)
 {
 	char	*buffer;
 	ssize_t	bytes;
+	char	*temp;
 
 	buffer = malloc(BUFFER_SIZE + 1);
 	if (!buffer)
+	{
+		free(stash);
 		return (NULL);
+	}
 	bytes = 1;
 	while (!has_new_line(stash) && bytes > 0)
 	{
@@ -42,7 +52,13 @@ char	*read_and_join(int fd, char *stash)
 		if (bytes > 0)
 		{
 			buffer[bytes] = '\0';
-			stash = join(stash, buffer);
+			temp = join(stash, buffer);
+			if (!temp)
+			{
+				free(buffer);
+				return (NULL);
+			}
+			stash = temp;
 		}
 	}
 	free(buffer);
