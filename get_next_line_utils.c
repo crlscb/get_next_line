@@ -6,7 +6,7 @@
 /*   By: cescobio <cescobio@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/13 11:36:41 by cescobio          #+#    #+#             */
-/*   Updated: 2026/02/18 12:20:18 by cescobio         ###   ########.fr       */
+/*   Updated: 2026/02/25 13:46:33 by cescobio         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,7 +50,10 @@ char	*join(char *s1, char *s2)
 	j = 0;
 	res = malloc(ft_strlen(s1) + ft_strlen(s2) + 1);
 	if (!res)
+	{
+		free(s1);
 		return (NULL);
+	}
 	while (s1 && s1[i])
 	{
 		res[i] = s1[i];
@@ -99,6 +102,8 @@ char	*clean_stash(char *stash)
 	int		j;
 	char	*new_stash;
 
+	if (!stash)
+		return (NULL);
 	i = 0;
 	while (stash[i] && stash[i] != '\n')
 		i++;
@@ -110,7 +115,10 @@ char	*clean_stash(char *stash)
 	i++;
 	new_stash = malloc (ft_strlen(stash) - i + 1);
 	if (!new_stash)
+	{
+		free(stash);
 		return (NULL);
+	}
 	j = 0;
 	while (stash[i])
 		new_stash[j++] = stash[i++];
