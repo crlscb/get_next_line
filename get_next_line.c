@@ -6,7 +6,7 @@
 /*   By: cescobio <cescobio@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/13 11:36:45 by cescobio          #+#    #+#             */
-/*   Updated: 2026/02/25 13:53:52 by cescobio         ###   ########.fr       */
+/*   Updated: 2026/02/25 13:58:28 by cescobio         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,6 +27,7 @@ char	*get_next_line(int fd)
 	{
 		if (stash)
 			free(stash);
+		stash = NULL;
 		return (NULL);
 	}
 	stash = clean_stash(stash);
