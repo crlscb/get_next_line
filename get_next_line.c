@@ -6,7 +6,7 @@
 /*   By: cescobio <cescobio@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/13 11:36:45 by cescobio          #+#    #+#             */
-/*   Updated: 2026/02/25 13:58:28 by cescobio         ###   ########.fr       */
+/*   Updated: 2026/02/26 11:36:41 by cescobio         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,10 +42,7 @@ char	*read_and_join(int fd, char *stash)
 
 	buffer = malloc(BUFFER_SIZE + 1);
 	if (!buffer)
-	{
-		free(stash);
-		return (NULL);
-	}
+		return (free(stash), NULL);
 	bytes = 1;
 	while (!has_new_line(stash) && bytes > 0)
 	{
@@ -55,18 +52,12 @@ char	*read_and_join(int fd, char *stash)
 			buffer[bytes] = '\0';
 			temp = join(stash, buffer);
 			if (!temp)
-			{
-				free(buffer);
-				return (NULL);
-			}
+				return (free(buffer), NULL);
 			stash = temp;
 		}
 	}
 	free(buffer);
 	if (bytes < 0)
-	{
-		free(stash);
-		return (NULL);
-	}
+		return (free(stash), NULL);
 	return (stash);
 }
