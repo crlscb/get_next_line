@@ -20,18 +20,6 @@ Cada llamada a `get_next_line()` devuelve:
 
 El proyecto introduce el concepto de **variables estáticas en C**, permitiendo conservar información entre llamadas sucesivas a la función.
 
-### Funciones autorizadas
-
-- `read`
-- `malloc`
-- `free`
-
-### Prohibido
-
-- Usar `libft`
-- Usar `lseek`
-- Usar variables globales
-
 ---
 
 ## Instrucciones
